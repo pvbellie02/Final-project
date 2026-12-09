@@ -1,117 +1,458 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Quote Journal</title>
-  <style>
-    :root {
-      --bg: #f4f5fb; --card: #fff; --text: #1f2340; --muted: #6b7090;
-      --primary: #5b5bd6; --primary-dark: #4747b8; --danger: #d64545;
-      --border: #e3e5f1;
-    }
-    * { box-sizing: border-box; }
-    [hidden] { display: none !important; }
-    body {
-      margin: 0; background: var(--bg); color: var(--text);
-      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; line-height: 1.5;
-    }
-    .wrap { max-width: 44rem; margin: 0 auto; padding: 0 1rem; }
-    header { background: linear-gradient(135deg, #5b5bd6, #8a5bd6); color: #fff; padding: 1.5rem 0; }
-    header .wrap { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
-    h1 { margin: 0; font-size: 1.6rem; }
-    .tagline { margin: .2rem 0 0; opacity: .85; font-size: .95rem; }
-    main { padding: 1.5rem 0 3rem; }
-    h2 { margin: 0 0 1rem; font-size: 1.2rem; }
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Quote Journal</title>
+    <style>
+        :root {
+            --bg: #f4f5fb;
+            --card: #fff;
+            --text: #1f2340;
+            --muted: #6b7090;
+            --primary: #5b5bd6;
+            --primary-dark: #4747b8;
+            --danger: #d64545;
+            --border: #e3e5f1;
+        }
 
-    .card {
-      background: var(--card); border: 1px solid var(--border); border-radius: 14px;
-      padding: 1.25rem; margin-bottom: 1rem; box-shadow: 0 2px 8px rgba(31, 35, 64, .05);
-    }
-    label { display: block; margin-top: .75rem; font-size: .85rem; font-weight: 600; color: var(--muted); }
-    input, textarea {
-      width: 100%; margin-top: .25rem; padding: .6rem .75rem; font: inherit; color: inherit;
-      background: #fff; border: 1px solid var(--border); border-radius: 8px;
-    }
-    textarea { resize: vertical; }
-    .grid { display: grid; gap: 0 1rem; }
-    @media (min-width: 560px) { .grid { grid-template-columns: 1fr 1fr; } }
+        * {
+            box-sizing: border-box;
+        }
 
-    .btn {
-      font: inherit; font-weight: 600; cursor: pointer; padding: .55rem 1rem;
-      border-radius: 8px; border: 1px solid transparent; margin: 1rem .5rem 0 0;
-    }
-    .btn:disabled { opacity: .6; cursor: wait; }
-    .primary { background: var(--primary); color: #fff; }
-    .primary:hover:not(:disabled) { background: var(--primary-dark); }
-    .secondary { background: #fff; color: var(--primary); border-color: var(--primary); }
-    .secondary:hover:not(:disabled) { background: #f0f0fc; }
-    .danger { background: #fff; color: var(--danger); border-color: var(--danger); }
-    .danger:hover { background: #fdeeee; }
-    .ghost { background: transparent; color: #fff; border-color: rgba(255, 255, 255, .7); margin: 0; }
-    .ghost:hover { background: rgba(255, 255, 255, .15); }
+        [hidden] {
+            display: none !important;
+        }
 
-    :focus-visible { outline: 3px solid #f5a623; outline-offset: 2px; }
+        body {
+            margin: 0;
+            background: var(--bg);
+            color: var(--text);
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+            line-height: 1.5;
+        }
 
-    .msg { margin: 0 0 1rem; padding: .6rem .9rem; border-radius: 8px; font-weight: 500; }
-    .msg:empty { display: none; }
-    .msg.error { background: #fdeeee; color: #a02020; }
-    .msg.ok { background: #e8f7ee; color: #1d6b3a; }
+        .wrap {
+            max-width: 44rem;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
 
-    ul { list-style: none; padding: 0; margin: 0; }
-    .empty { text-align: center; color: var(--muted); padding: 2rem 1rem; }
-    .entry textarea { font-style: italic; }
-    .when { margin: .75rem 0 0; font-size: .8rem; color: var(--muted); }
-  </style>
+        header {
+            background: linear-gradient(135deg, #5b5bd6, #8a5bd6);
+            color: #fff;
+            padding: 1.5rem 0;
+        }
+
+        header .wrap {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        h1 {
+            margin: 0;
+            font-size: 1.6rem;
+        }
+
+        .tagline {
+            margin: .2rem 0 0;
+            opacity: .85;
+            font-size: .95rem;
+        }
+
+        main {
+            padding: 1.5rem 0 3rem;
+        }
+
+        h2 {
+            margin: 0 0 1rem;
+            font-size: 1.2rem;
+        }
+
+        .card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 1.25rem;
+            margin-bottom: 1rem;
+            box-shadow: 0 2px 8px rgba(31, 35, 64, .05);
+        }
+
+        label {
+            display: block;
+            margin-top: .75rem;
+            font-size: .85rem;
+            font-weight: 600;
+            color: var(--muted);
+        }
+
+        input,
+        textarea {
+            width: 100%;
+            margin-top: .25rem;
+            padding: .6rem .75rem;
+            font: inherit;
+            color: inherit;
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+        }
+
+        textarea {
+            resize: vertical;
+        }
+
+        .grid {
+            display: grid;
+            gap: 0 1rem;
+        }
+
+        @media (min-width: 560px) {
+            .grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        .btn {
+            font: inherit;
+            font-weight: 600;
+            cursor: pointer;
+            padding: .55rem 1rem;
+            border-radius: 8px;
+            border: 1px solid transparent;
+            margin: 1rem .5rem 0 0;
+        }
+
+        .btn:disabled {
+            opacity: .6;
+            cursor: wait;
+        }
+
+        .primary {
+            background: var(--primary);
+            color: #fff;
+        }
+
+        .primary:hover:not(:disabled) {
+            background: var(--primary-dark);
+        }
+
+        .secondary {
+            background: #fff;
+            color: var(--primary);
+            border-color: var(--primary);
+        }
+
+        .secondary:hover:not(:disabled) {
+            background: #f0f0fc;
+        }
+
+        .danger {
+            background: #fff;
+            color: var(--danger);
+            border-color: var(--danger);
+        }
+
+        .danger:hover {
+            background: #fdeeee;
+        }
+
+        .ghost {
+            background: transparent;
+            color: #fff;
+            border-color: rgba(255, 255, 255, .7);
+            margin: 0;
+        }
+
+        .ghost:hover {
+            background: rgba(255, 255, 255, .15);
+        }
+
+        :focus-visible {
+            outline: 3px solid #f5a623;
+            outline-offset: 2px;
+        }
+
+        .msg {
+            margin: 0 0 1rem;
+            padding: .6rem .9rem;
+            border-radius: 8px;
+            font-weight: 500;
+        }
+
+        .msg:empty {
+            display: none;
+        }
+
+        .msg.error {
+            background: #fdeeee;
+            color: #a02020;
+        }
+
+        .msg.ok {
+            background: #e8f7ee;
+            color: #1d6b3a;
+        }
+
+        ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .empty {
+            text-align: center;
+            color: var(--muted);
+            padding: 2rem 1rem;
+        }
+
+        .entry textarea {
+            font-style: italic;
+        }
+
+        .when {
+            margin: .75rem 0 0;
+            font-size: .8rem;
+            color: var(--muted);
+        }
+
+        select {
+            width: 100%;
+            margin-top: .25rem;
+            padding: .6rem .75rem;
+            font: inherit;
+            color: inherit;
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+        }
+
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            overflow: hidden;
+            clip: rect(0 0 0 0);
+            white-space: nowrap;
+        }
+
+        .toolbar {
+            margin-bottom: 1rem;
+        }
+
+        .toolbar h2 {
+            margin-bottom: .75rem;
+        }
+
+        .filters {
+            display: grid;
+            gap: .5rem;
+        }
+
+        @media (min-width: 560px) {
+            .filters {
+                grid-template-columns: 2fr 1fr auto;
+                align-items: center;
+            }
+        }
+
+        .filters input,
+        .filters select {
+            margin-top: 0;
+        }
+
+        .check {
+            display: flex;
+            align-items: center;
+            gap: .4rem;
+            margin: 0;
+            white-space: nowrap;
+        }
+
+        .check input {
+            width: auto;
+            margin: 0;
+        }
+
+        .card-top {
+            display: flex;
+            justify-content: space-between;
+            gap: 1rem;
+        }
+
+        .quote-card blockquote {
+            margin: 0;
+            font-size: 1.15rem;
+            font-style: italic;
+        }
+
+        .quote-card .by {
+            margin: .4rem 0 0;
+            color: var(--muted);
+            font-weight: 600;
+        }
+
+        .pill {
+            display: inline-block;
+            margin-top: .6rem;
+            padding: .15rem .6rem;
+            background: #ececfb;
+            color: var(--primary-dark);
+            border-radius: 999px;
+            font-size: .8rem;
+            font-weight: 600;
+        }
+
+        .note-text {
+            margin: .6rem 0 0;
+            padding: .5rem .75rem;
+            background: #f7f7fc;
+            border-left: 3px solid var(--primary);
+            border-radius: 4px;
+        }
+
+        .star {
+            background: none;
+            border: none;
+            font-size: 1.6rem;
+            cursor: pointer;
+            color: #c4c6dc;
+            padding: 0;
+            line-height: 1;
+        }
+
+        .star.on {
+            color: #f5a623;
+        }
+
+        .btn.small {
+            padding: .35rem .8rem;
+            margin-top: .75rem;
+        }
+
+        dialog {
+            border: none;
+            border-radius: 14px;
+            padding: 1.25rem;
+            width: min(32rem, 92vw);
+            box-shadow: 0 10px 40px rgba(0, 0, 0, .25);
+        }
+
+        dialog::backdrop {
+            background: rgba(31, 35, 64, .5);
+        }
+
+        .actions {
+            display: flex;
+        }
+    </style>
 </head>
+
 <body>
-  <header>
-    <div class="wrap">
-      <div>
-        <h1>Quote Journal</h1>
-        <p class="tagline">Save quotes that stick with you, and add your own notes.</p>
-      </div>
-      <button id="logout" class="btn ghost" hidden>Log out</button>
-    </div>
-  </header>
-
-  <main class="wrap">
-    <p id="msg" class="msg" role="alert"></p>
-
-    <section id="auth" class="card" aria-labelledby="auth-h">
-      <h2 id="auth-h">Welcome</h2>
-      <label for="username">Username</label>
-      <input id="username" autocomplete="username">
-      <label for="password">Password (6+ characters)</label>
-      <input id="password" type="password" autocomplete="current-password">
-      <button id="login" class="btn primary">Log in</button>
-      <button id="register" class="btn secondary">Register</button>
-    </section>
-
-    <section id="app" hidden>
-      <div class="card" aria-labelledby="new-h">
-        <h2 id="new-h">Add a quote</h2>
-        <button id="fetchQuote" class="btn secondary" style="margin-top:0">Get a random quote</button>
-        <label for="text">Quote</label>
-        <textarea id="text" rows="2"></textarea>
-        <div class="grid">
-          <div>
-            <label for="author">Author</label>
-            <input id="author">
-          </div>
-          <div>
-            <label for="note">My note</label>
-            <input id="note">
-          </div>
+    <header>
+        <div class="wrap">
+            <div>
+                <h1>Quote Journal</h1>
+                <p class="tagline">Save quotes that stick with you, and add your own notes.</p>
+            </div>
+            <button id="logout" class="btn ghost" hidden>Log out</button>
         </div>
-        <button id="save" class="btn primary">Save entry</button>
-      </div>
+    </header>
 
-      <h2>My quotes</h2>
-      <p id="empty" class="empty card" hidden>No quotes yet. Grab a random one above to get started.</p>
-      <ul id="list"></ul>
-    </section>
-  </main>
-  <script src="app.js"></script>
+    <main class="wrap">
+        <p id="msg" class="msg" role="alert"></p>
+
+        <section id="auth" class="card" aria-labelledby="auth-h">
+            <h2 id="auth-h">Welcome</h2>
+            <label for="username">Username</label>
+            <input id="username" autocomplete="username">
+            <label for="password">Password (6+ characters)</label>
+            <input id="password" type="password" autocomplete="current-password">
+            <button id="login" class="btn primary">Log in</button>
+            <button id="register" class="btn secondary">Register</button>
+        </section>
+
+        <section id="app" hidden>
+            <div class="card" aria-labelledby="new-h">
+                <h2 id="new-h">Add a quote</h2>
+                <button id="fetchQuote" class="btn secondary" style="margin-top:0">Get a random quote</button>
+                <label for="text">Quote</label>
+                <textarea id="text" rows="2"></textarea>
+                <div class="grid">
+                    <div>
+                        <label for="author">Author</label>
+                        <input id="author">
+                    </div>
+                    <div>
+                        <label for="tag">Category</label>
+                        <select id="tag">
+                            <option value="">None</option>
+                            <option>Motivation</option>
+                            <option>Wisdom</option>
+                            <option>Love</option>
+                            <option>Humor</option>
+                        </select>
+                    </div>
+                </div>
+                <label for="note">My note</label>
+                <input id="note">
+            </div>
+            </div>
+            <button id="save" class="btn primary">Save entry</button>
+            </div>
+
+            <div class="toolbar">
+                <h2>My quotes</h2>
+                <div class="filters">
+                    <label class="sr-only" for="search">Search quotes</label>
+                    <input id="search" type="search" placeholder="Search quotes…">
+                    <label class="sr-only" for="filterTag">Filter by category</label>
+                    <select id="filterTag">
+                        <option value="">All categories</option>
+                        <option>Motivation</option>
+                        <option>Wisdom</option>
+                        <option>Love</option>
+                        <option>Humor</option>
+                    </select>
+                    <label class="check"><input type="checkbox" id="favOnly"> Favorites only</label>
+                </div>
+            </div>
+            <p id="empty" class="empty card" hidden>No quotes found.</p>
+            <ul id="list"></ul>
+        </section>
+    </main>
+    <dialog id="editDialog" aria-labelledby="edit-h">
+        <h2 id="edit-h">Edit quote</h2>
+        <p id="editMsg" class="msg error" role="alert"></p>
+        <label for="editText">Quote</label>
+        <textarea id="editText" rows="3"></textarea>
+        <div class="grid">
+            <div>
+                <label for="editAuthor">Author</label>
+                <input id="editAuthor">
+            </div>
+            <div>
+                <label for="editTag">Category</label>
+                <select id="editTag">
+                    <option value="">None</option>
+                    <option>Motivation</option>
+                    <option>Wisdom</option>
+                    <option>Love</option>
+                    <option>Humor</option>
+                </select>
+            </div>
+        </div>
+        <label for="editNote">My note</label>
+        <input id="editNote">
+        <div class="actions">
+            <button id="editSave" class="btn primary">Save changes</button>
+            <button id="editCancel" class="btn secondary">Cancel</button>
+        </div>
+    </dialog>
+    <script src="app.js"></script>
 </body>
+
 </html>
